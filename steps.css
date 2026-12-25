@@ -1,0 +1,83 @@
+/* The four steps of a lesson. The scene, the bubbles and the choices come from the phase conversation (road.css, style.css) */
+.four{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);width:min(100% - 32px,460px);margin:16px auto 0;padding:0}
+.four li{position:relative}.four li+li::before{content:"";position:absolute;top:17px;right:calc(50% + 21px);left:calc(-50% + 21px);border-top:2px dashed var(--rim);transition:border-color .5s}.four li.did+li:is(.did,.todo)::before{border-color:var(--ink)}
+.four button{display:grid;justify-items:center;gap:4px;width:100%;min-height:62px;font:600 1rem/1.25 Figtree,Nunito,sans-serif;color:var(--soft);transition:color .3s,scale .25s var(--ease)}.four button:active{scale:.95}
+.four .todo button,.four .did button{color:var(--ink)}.nm{padding-bottom:2px;border-bottom:2px dashed transparent}.four .at .nm{border-color:currentColor}
+.num4{position:relative;display:grid;place-items:center;width:36px;height:36px;transition:rotate .5s var(--ease),scale .4s var(--ease)}.num4 svg:not(.i){position:absolute;inset:0;fill:var(--quiet);transition:fill .5s}.num4 b{position:relative;font:700 1rem/1 Figtree,Nunito,sans-serif}.num4 .i{width:18px;height:18px;stroke-width:3.5}
+.four .todo .num4 svg:not(.i){fill:var(--bt)}.four .todo .num4{scale:1.12;color:var(--bf)}.four .did .num4 svg:not(.i){fill:var(--ink)}.four .did .num4{color:var(--page)}
+@media(hover:hover){.four button:not([aria-disabled],[aria-current]):hover .num4{scale:1.12}.four button:not([aria-disabled],[aria-current]):hover{color:var(--ink)}}
+#fourhere{width:100%;max-width:460px;margin-top:20px}
+/* Beside the left-aligned words of a computer, the four steps start on the same line as the title */
+@media(min-width:1000px){#fourhere{margin-inline:0}.four{grid-template-columns:repeat(3,1fr) auto}.four button{justify-items:start;width:auto}.four .num4{transform-origin:0 50%}.four li+li::before{content:none}.four li:not(:last-child)::after{content:"";position:absolute;top:17px;left:43px;right:7px;border-top:2px dashed var(--rim);transition:border-color .5s}.four li.did:has(+:is(.did,.todo))::after{border-color:var(--ink)}}
+
+/* the player that waits for Mohamed's voice */
+.waits{display:none}.voice.mute :is(.play,.wave,.slow){display:none}.voice.mute .waits{display:block;font-weight:700}
+/* Say it */
+.micbox{display:grid;justify-items:center;gap:6px;padding:10px 0 4px;text-align:center}.recb{--loud:0;position:relative;display:grid;place-items:center;width:104px;height:104px;margin:18px 0 14px;border-radius:50%;background:#1b2350;color:#fff;transition:scale .25s var(--ease),background .3s}.recb::before,.recb::after{content:"";position:absolute;inset:-9px;border:2px dashed var(--spot);border-radius:50%;transition:scale .12s linear,opacity .3s}.recb::after{inset:-20px;opacity:.45}
+.recb:active{scale:.95}.recb:disabled{opacity:.6}.recb .i{width:42px;height:42px}.stopper{display:none;width:30px;height:30px;border-radius:8px;background:currentColor}.recb.live{background:#b9174f;color:#fff}.recb.live .i{display:none}.recb.live .stopper{display:block}.recb.live::before{scale:calc(1 + var(--loud)*.16)}.recb.live::after{scale:calc(1 + var(--loud)*.3)}
+[data-theme=dark] .recb{background:#ffc24a;color:#1b2350}[data-theme=dark] .recb.live{background:#d2316a;color:#fff}
+#recsay{font-size:1.1875rem;font-weight:700;text-wrap:balance}#recsay b{display:block}.kept{color:var(--soft);font-size:1rem}
+.plain{justify-self:center;min-height:48px;padding:4px 18px;border-radius:99px;color:var(--soft);font:600 1.0625rem Figtree,Nunito,sans-serif;text-decoration:underline 2px dashed;text-underline-offset:6px;transition:color .25s,scale .25s var(--ease)}.plain:active{scale:.96}@media(hover:hover){.plain:hover{color:var(--ink)}}
+.both{display:grid;gap:10px}.hearrow{display:grid;grid-template-columns:56px 86px 1fr;align-items:center;gap:14px;min-height:84px;padding:12px 18px 12px 14px;border-radius:24px;background:var(--raised);box-shadow:0 0 0 1px rgb(var(--shade)/.08),0 8px 20px -16px rgb(var(--shade)/.4)}.hearrow .play{width:56px;height:56px;background:var(--bt);color:var(--bf)}.hearrow .play svg{width:26px}.hearrow img{border-radius:50%;object-fit:cover}.hearrow b{font-weight:700}.hearrow span{color:var(--soft)}.hearrow .wave{max-width:none}.hearrow .wave i{opacity:.4}.hearrow .wave i.on{opacity:1;background:var(--ink)}
+[data-theme=dark] .hearrow .play{background:#ffc24a;color:#1b2350}
+
+/* The question page: one bar, one question, one character, three choices. White by day, and nothing to scroll */
+body:has(#practise:not([hidden])){--page:#fff}[data-theme=dark] body:has(#practise:not([hidden])){--page:#0b1033}
+#practise{--gold:#ffc24a;--right:#fff0cd;--done:#ffe09c;--star:#1b2350;--miss:#ffe1dd;--red:#cf2e26;--on-red:#fff;min-height:100dvh;display:flex;flex-direction:column}
+[data-theme=dark] #practise{--right:#2b3266;--miss:#4c1a22;--red:#ff8577;--on-red:#2d0a0d}[data-theme=dark] .piece[aria-pressed=true]{background:#2b3266}
+.qtop{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;width:var(--wide);margin:10px auto 0}.qtop .x{margin-left:-10px}.ding{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:50%;transition:background .25s,scale .25s var(--ease)}.ding:active{scale:.9}.ding .i{width:26px;height:26px}.ding[aria-pressed=true] .hush,.ding[aria-pressed=false] .waves{display:none}.ding[aria-pressed=false]{color:var(--soft)}@media(hover:hover){.ding:hover{background:var(--hov)}}@media(hover:hover){.qtop .x:hover{background:var(--hov)}}
+.sewbar{position:relative;height:10px;border-radius:9px;background:var(--quiet)}.sewbar i{position:absolute;inset:0 auto 0 0;width:max(var(--at,0%),10px);border-radius:9px;background:var(--gold);transition:width .7s var(--ease)}.sewbar svg{position:absolute;left:clamp(10px,var(--at,0%),100%);top:50%;width:32px;translate:-50% -50%;fill:var(--gold);transition:left .7s var(--ease)}.sewbar circle{fill:var(--page)}
+.qz{flex:1;display:flex;flex-direction:column;width:var(--wide);margin:0 auto;padding:22px 0 max(24px,env(safe-area-inset-bottom))}
+.qhead{text-align:center}#practise h1{font-size:clamp(1.75rem,8vw,2.25rem);line-height:1.12;outline:0;text-wrap:balance}#practise .lead{margin:6px 0 0;font-size:1.125rem;text-wrap:balance}
+.retry{display:flex;align-items:center;gap:8px;width:max-content;margin:0 auto 12px;padding:6px 16px 6px 12px;border-radius:99px;background:var(--right);font:600 1.0625rem/1.4 Figtree,Nunito,sans-serif}.retry .i{width:20px;height:20px}
+.qstage{position:relative;flex:1;min-height:176px;margin:14px 0 18px}.qstage::after{content:"";position:absolute;inset:auto 20px 0;height:2px;background:repeating-linear-gradient(90deg,var(--rim) 0 9px,transparent 9px 16px)}
+.qstage img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(100%,320px);width:auto}.qstage:has(.says3:not([hidden])) img{left:21%}
+#pthem{position:absolute;left:46%;right:0;top:max(4px,calc(100% - 296px));width:fit-content;max-width:none;padding:10px 16px 13px;border-radius:24px 24px 24px 6px;background:var(--quiet);color:var(--ink);line-height:1.35}#pthem b{font-size:1.25rem;text-align:left}#pthem i{font-size:1.0625rem}#pthem span{color:var(--soft)}#pthem .en:empty{display:none}
+.pl{display:flex;align-items:center;gap:10px}.pl .play{width:52px;height:52px;background:#1b2350;color:#fff}.pl .play svg{width:24px}.pl .wave{display:none}.pl .slow{min-height:44px;padding-inline:14px;background:var(--raised);color:var(--ink)}.pl .slow[aria-pressed=true]{background:#1b2350;color:#fff}.pl+.shown{margin-top:8px}
+#popts{display:grid;gap:12px}
+.pick1{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 20px;border-radius:22px;background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--line);font-size:1.125rem;line-height:1.3;text-align:left;transition:scale .25s var(--ease),box-shadow .2s,background .25s,opacity .3s}.pick1 i{font-style:normal}.pick1 b{margin-left:auto;font:700 1.3125rem/1.5 Plex,Alexandria,sans-serif;text-align:right}.pick1:active{scale:.985}
+.pick1:disabled{cursor:default;opacity:.45;scale:1}.pick1.right{opacity:1;background:var(--done);color:#1b2350;box-shadow:inset 0 0 0 2px var(--gold)}.pick1.wrong{opacity:1;background:var(--miss);box-shadow:inset 0 0 0 2px var(--red)}
+@media(hover:hover){.pick1:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--gold)}}
+.sign{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1b2350;color:#fff}.sign .i{width:18px;height:18px;stroke-width:3.5}[data-theme=dark] .sign{background:var(--gold);color:#1b2350}[data-theme=dark] .right .sign{background:#1b2350;color:#fff}:is(.miss,.wrong) .sign{background:var(--red)!important;color:var(--on-red)!important}
+
+/* The answer */
+.qsheet{position:fixed;z-index:8;inset:auto 0 0;padding:0;translate:0 105%;visibility:hidden;border-radius:32px 32px 0 0;background:var(--right);color:var(--ink);transition:translate .5s var(--ease),visibility 0s .5s}.qsheet.miss{background:var(--miss)}.qsheet.open{translate:0 0;visibility:visible;transition:translate .5s var(--ease)}
+.qsheet>div{display:grid;gap:18px;width:var(--wide);margin:auto;padding:22px 0 max(26px,env(safe-area-inset-bottom))}.qsheet h2{display:flex;align-items:center;gap:12px;font:700 1.375rem/1.2 Figtree,Nunito,sans-serif;letter-spacing:-.01em}.miss h2{color:#b3221b}[data-theme=dark] .miss h2{color:#ffb3a9}.pn{margin-top:10px;font-size:1.125rem;text-wrap:pretty}
+.big1{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:10px}.big1 b{display:block;font:700 2.125rem/1.45 Plex,Alexandria,sans-serif;text-align:left}.big1 i{display:block;font-style:normal;font-weight:700;font-size:1.25rem;line-height:1.35}.big1 span{display:block;color:color-mix(in srgb,var(--ink) 78%,transparent)}.big1 .play{width:56px;height:56px;background:#1b2350;color:#fff}.big1 .play svg{width:26px}
+#pnext{width:100%;min-height:58px;font-size:1.25rem}[data-theme=light] .miss #pnext{background:var(--red)}[data-theme=dark] .miss #pnext{background:var(--red);color:var(--on-red)}
+
+/* Phrase and reply: two pieces of cloth, sewn with a star */
+.pairs{display:grid;gap:12px}.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;transition:gap .4s var(--ease)}
+.piece{display:grid;align-content:center;justify-items:center;min-height:88px;padding:8px 6px;border-radius:24px;background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;transition:background .25s,box-shadow .2s,border-radius .4s var(--ease),scale .25s var(--ease)}.piece b{font:700 1.25rem/1.5 Plex,Alexandria,sans-serif;white-space:nowrap}.piece i{color:var(--soft);font-style:normal;font-size:1rem;line-height:1.3;white-space:nowrap}.piece:active{scale:.97}
+@media(hover:hover){.piece:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--gold)}}.piece[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--raised))}.piece.bad{background:var(--miss);box-shadow:inset 0 0 0 2.5px var(--red)}
+.pair>svg{position:absolute;left:50%;top:50%;width:38px;translate:-50% -50%;fill:var(--gold);scale:0;rotate:-90deg;transition:scale .5s .15s var(--ease),rotate .6s .15s var(--ease);pointer-events:none}.pair circle{fill:var(--page)}.pair::before{content:"";position:absolute;z-index:1;inset:9px auto 9px calc(50% - 1px);width:2px;background:repeating-linear-gradient(var(--star) 0 7px,transparent 7px 13px);clip-path:inset(0 0 100%);transition:clip-path .5s .1s}.pair>svg{z-index:2}
+.sewn{gap:0}.sewn .piece{background:var(--done);box-shadow:none;color:#1b2350;cursor:default;scale:1}.sewn .piece:first-child{border-radius:24px 0 0 24px;padding-right:20px}.sewn .piece:nth-child(2){border-radius:0 24px 24px 0;padding-left:20px}.sewn .piece i{color:rgb(27 35 80/.82)}.sewn>svg{scale:1;rotate:0deg;fill:var(--star)}.sewn circle{fill:var(--done)}.sewn::before{clip-path:inset(0)}
+@media(max-width:379px){.piece b{font-size:1.125rem}.piece i{font-size:.9375rem}}
+@media(max-width:999px){[data-kind=pairs] .qhead{margin-bottom:20px}[data-kind=pairs] .qstage{order:3;min-height:0;margin:20px 0 -24px;overflow:hidden}[data-kind=pairs] .qstage::after{display:none}[data-kind=pairs] .qstage img{height:330px;bottom:auto;top:0}}
+@media(max-width:999px) and (max-height:779px){[data-kind=pairs] .qstage{display:none}}
+
+/* Say it, and the end of a part or of the lesson */
+#practise .ends{margin-top:14px}#pend,#four{display:none}.over :is(.qhead,#popts){display:none}.over #pend{display:block;text-align:center}.over #four{display:grid;order:-1;margin:0 auto}.over .sewbar{visibility:hidden}#practise #pend .ends{margin-top:20px}#pend .plain{display:inline-flex;align-items:center;margin-top:8px}
+#practise .kept{text-wrap:balance}
+@media(max-width:999px){#practise[data-step="3"] .qstage{min-height:190px}.recb{width:92px;height:92px;margin:20px 0 16px}.micbox{padding-top:0}}
+@media(max-height:700px) and (max-width:999px){.qz{padding-top:14px}#popts{gap:10px}.pick1{min-height:62px}.piece{min-height:82px}.big1 b{font-size:1.875rem}}
+@media(min-width:600px) and (max-width:999px){#popts,#pend{width:min(100%,520px);margin-inline:auto}.qstage img{height:min(100%,420px)}#pthem{top:max(4px,calc(100% - 380px))}}
+@media(min-width:1000px){.qtop{margin-top:20px}.over #pend .plain{margin-left:-18px}.qz{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:56px;padding:0 0 132px}.qstage{grid-area:1/1/-1/2;align-self:center;width:100%;height:min(520px,calc(100dvh - 236px));margin:0}.qstage img{height:min(100%,500px)}#pthem{top:max(16px,calc(100% - 430px));left:calc(50% + 20px);right:-24px}#pthem b{font-size:1.75rem}#pthem i{font-size:1.1875rem}.qstage:has(.says3:not([hidden])) img{left:27%}
+ .qhead{grid-area:2/2;text-align:left}.qhead .retry{margin-left:0}#practise .qhead h1{font-size:2.5rem}#popts{grid-area:3/2;margin-top:24px}.over #four{grid-area:1/2;align-self:end;margin:0 0 28px;width:100%}.over #pend{grid-area:2/2;text-align:left}#pend h1{font-size:2.75rem!important}#pend .ends{grid-template-columns:auto auto;justify-content:start}
+ .qsheet>div{grid-template-columns:1fr auto;align-items:center;gap:40px;padding:24px 0}.qsheet #psaid{display:grid;grid-template-columns:auto 1fr;column-gap:56px;align-items:center}.qsheet h2{grid-column:1;grid-row:1/3}.qsheet h2:has(+.pn){grid-row:1;align-self:end}.pn{grid-column:1;grid-row:2;align-self:start;max-width:400px;margin-top:8px}.big1{grid-column:2;grid-row:1/3;margin:0;justify-content:start;grid-template-columns:auto auto;column-gap:28px}#pnext{width:auto;min-width:220px}}
+@media(prefers-reduced-motion:reduce){.qsheet,.qsheet.open,.pair,.pair *,.pair::before,.sewbar *{transition:none!important}}
+#practise .qhead .lead,#pend .lead{margin-inline:auto}@media(min-width:1000px){#practise .qhead .lead,#practise #pend .lead{margin-inline:0}}
+@media(max-width:379px){.qstage{min-height:236px}#pthem{left:calc(39% + 20px);padding:8px 13px 11px}#pthem b{font-size:1.0625rem}#pthem i{font-size:1rem}.qstage:has(.says3:not([hidden])) img{left:19%}.pick1{padding-inline:14px;gap:8px;font-size:1.0625rem}.pick1 b{font-size:1.125rem}.piece i{font-size:.875rem}.pair>svg{width:30px}.sewn .piece:first-child{padding:8px 16px 8px 4px}.sewn .piece:nth-child(2){padding:8px 4px 8px 16px}}
+/* the last screen has no answer sheet under it, so it stands in the middle */
+@media(min-width:1000px){.over .qz{padding-bottom:44px}.over .qstage{height:min(560px,calc(100dvh - 148px))}}
+.over #pthem{width:min-content}.over #pthem :is(b,i){white-space:nowrap}
+.over #pthem .en{text-wrap:balance}
+
+/* the end of the first lesson asks for one thing. All of it on one line: the left edge on a computer, the middle on a phone */
+#practise #pend .one{grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto}:is(#pend,#voice) .out{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#pend .one .kept{margin:2px 0 10px;color:var(--soft);font-size:1rem;text-wrap:balance}#pend .kept a{color:var(--ink);font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1000px){#practise #pend .one{margin-inline:0}}
+@media(max-width:359px){#pend .out{display:none}#practise #pend .one .btn{padding-inline:12px}}
+
+/* the star keeps clear of the sound button when the bar is full */#pseam{margin-right:10px}
+/* the smallest phones: a slightly smaller host, so his words never touch his arm */
+@media(max-width:359px){#pthem{left:39%}.qstage:has(.says3:not([hidden])) img{height:90%;left:16%}}
