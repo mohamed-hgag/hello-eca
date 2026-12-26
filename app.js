@@ -104,13 +104,11 @@ const pill = () => { const a = over || links.find((x) => x.ariaCurrent); nav.cla
 links.forEach((a) => { a.onpointerenter = () => { over = a; pill() } }); nav.onpointerleave = () => { over = null; pill() }
 // Everything is measured once, when the page opens or changes its size. While the page scrolls, numbers are only compared, and nothing is written unless it has changed
 let G = null
-const ring = $('.main .ring'), ride = $('.ride'), dock = $('.main>.btn'), demoed = $('.show'), lastBtn = $('#dawn .cta .btn')
+const ring = $('.main .ring'), ride = $('.ride'), dock = $('.main>.btn'), lastBtn = $('#dawn .cta .btn')
 const size = () => { const at = scrollY, box = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + at, bottom: r.bottom + at } }
   const stops = $('.stops:not([hidden])'), rows = [...stops.children].filter((r) => r.offsetParent), mids = rows.map((r) => r.offsetTop + r.firstChild.offsetTop + 31), len = mids.at(-1) - mids[0], road = stops.dataset.list === 'speak', r = box(ride)
-  G = { max: root.scrollHeight - innerHeight, secs: links.map((a) => box($('#' + a.dataset.to))), stops, rows, mids, len, road, from: box(stops).top, ride: r, last: box(lastBtn), line: bar.getBoundingClientRect().bottom,
-    // Where the words stand beside the phone, a flying button would cross it: there it scrolls away as usual, and the bar shows its own once it has passed
-    calm: still || box(demoed).top < r.bottom }
-  stops.style.setProperty('--head', mids[0] + 'px'); stops.style.setProperty('--tail', stops.offsetHeight - mids.at(-1) + 'px'); bar.classList.toggle('calm', G.calm) }
+  G = { max: root.scrollHeight - innerHeight, secs: links.map((a) => box($('#' + a.dataset.to))), stops, rows, mids, len, road, from: box(stops).top, ride: r, last: box(lastBtn), line: bar.getBoundingClientRect().bottom }
+  stops.style.setProperty('--head', mids[0] + 'px'); stops.style.setProperty('--tail', stops.offsetHeight - mids.at(-1) + 'px') }
 const glide = () => { const y = scrollY, mid = y + innerHeight * .45, on = y > 24, part = Math.round(Math.min(1, Math.max(0, y / G.max)) * 400) / 400
   if (on !== G.on) bar.classList.toggle('on', G.on = on)
   if (part !== G.part) ring.style.setProperty('--read', G.part = part)
@@ -120,30 +118,13 @@ const glide = () => { const y = scrollY, mid = y + innerHeight * .45, on = y > 2
   if (sew !== G.sew) { G.sew = sew; G.stops.style.setProperty('--sew', sew.toFixed(4)); G.rows.forEach((r, n) => r.classList.toggle('lit', G.mids[n] - G.mids[0] <= sew * G.len + 2 && (G.road || sew > 0))) } }
 const read = () => { if ($('#start').hidden) return; size(); glide() }
 let tick = 0
-// One main button only. The page carries it up, and when it meets the top bar it leaps into its place there, once, with a soft spring. The leap has its own clock and only moves and scales flat pieces, so it stays smooth however fast the page scrolls. While the same button at the end of the page is on screen, the one in the bar steps aside
-let up = null, both = null, wing = null
-const SPRING = 'cubic-bezier(.32,1.28,.46,1)', LEAP = 480
-const leap = (host, from, word) => { const a = host.getBoundingClientRect(), h = a.height, other = host === dock ? ride : dock, el = document.createElement('span'); el.className = 'wing'; el.ariaHidden = 'true'
-  el.innerHTML = '<i></i><i></i><i></i><b></b><b></b>'; const [L, M, R, one, two] = el.children, [w1, w2] = ride.children; one.textContent = w1.textContent; two.textContent = w2.textContent
-  L.style.width = R.style.width = L.style.height = M.style.height = R.style.height = h + 'px'; host.append(el); host.classList.add('air')
-  const mid = (r) => [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2], put = (x, y, w, tall, s, t = s) => `translate(${(x - w / 2).toFixed(3)}px,${(y - tall / 2).toFixed(3)}px) scale(${s.toFixed(4)},${t.toFixed(4)})`
-  const body = (r) => { const [x, y] = mid(r), s = r.height / h, half = (r.width - r.height) / 2; return [put(x - half, y, h, h, s), put(x, y, 100, h, half * 2 / 100, s), put(x + half, y, h, h, s)] }
-  const big = parseFloat(getComputedStyle(ride).fontSize), small = parseFloat(getComputedStyle(dock).fontSize), mine = host === dock ? small : big, gap = mid(w2.getBoundingClientRect())[0] - mid(w1.getBoundingClientRect())[0]
-  const W1 = one.getBoundingClientRect(), W2 = two.getBoundingClientRect()
-  const text = ([x, y], s) => [put(x, y, W1.width, W1.height, s), put(x + gap * s * mine / big, y, W2.width, W2.height, s)]
-  const place = (b) => b === ride ? text(mid(w1.getBoundingClientRect()), big / mine) : text(mid(dock.getBoundingClientRect()), small / mine)
-  const A = [...body(from), ...(word ? text(mid(word), word.height / W1.height) : place(other))], Z = [...body(a), ...place(host)], how = { duration: LEAP, easing: SPRING, fill: 'both' }
-  const run = [...el.children].map((x, n) => x.animate([{ transform: A[n] }, { transform: Z[n] }], how)); two.animate(host === dock ? [{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: LEAP, fill: 'both' })
-  wing = { el, host, L, R, one }; const mine2 = wing;
-  // The real button is shown first, under the flying one, which then melts away on top of it: nothing blinks and no letter jumps
-  run[0].onfinish = () => { if (wing !== mine2) return; host.classList.add('still'); host.classList.remove('air'); el.animate({ opacity: [1, 1, 0] }, { duration: 200, fill: 'both' }).onfinish = () => { if (wing === mine2) rest() } } }
-const rest = () => { if (!wing) return; wing.host.classList.remove('air', 'still'); wing.el.remove(); wing = null }
-const land = () => { if ($('#start').hidden) { rest(); up = null; return }
-  const y = scrollY, top = G.ride.top - y, was = up; up = G.calm ? G.ride.bottom - y < 16 : was ? top < G.line + 10 : top < G.line - 4
-  if (up !== was) { const seen = was !== null && !G.calm && G.ride.bottom - y > -160 && top < innerHeight; let from, word
-    if (seen) { if (wing) { const l = wing.L.getBoundingClientRect(), r = wing.R.getBoundingClientRect(); from = new DOMRect(l.left, l.top, r.right - l.left, l.height); word = wing.one.getBoundingClientRect() } else from = (up ? ride : dock).getBoundingClientRect() }
-    rest(); bar.classList.toggle('landed', up); ride.classList.toggle('gone', up && !G.calm); if (seen) leap(up ? dock : ride, from, word) }
-  const two = up && G.last.top - y < innerHeight - 12 && G.last.bottom - y > G.line - 60; if (two !== both) { both = two; bar.classList.toggle('yields', two); dock.inert = two } }
+// One main button only. It scrolls away with the page, and once it has passed, the bar shows its own. While the same button at the end of the page is on screen, the one in the bar steps aside
+let up = null, both = null
+const land = () => { if ($('#start').hidden) return
+  const y = scrollY, on = G.ride.bottom < y, two = on && G.last.top - y < innerHeight - 12 && G.last.bottom - y > G.line - 60
+  if (on !== up) { up = on; bar.classList.toggle('landed', on) }
+  if (two !== both) { both = two; bar.classList.toggle('yields', two) }
+  dock.inert = !on || two }
 let stale = true
 const later = (e) => { if (e?.type !== 'scroll') stale = true; tick ||= requestAnimationFrame(() => { tick = 0; if (stale) { stale = false; read() } else if (G && !$('#start').hidden) glide(); G && land() }) }
 addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); new ResizeObserver(later).observe($('#start')); document.fonts?.ready.then(later)
