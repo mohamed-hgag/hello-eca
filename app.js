@@ -146,7 +146,7 @@ const land = () => { if ($('#start').hidden) { rest(); up = null; return }
   const two = up && G.last.top - y < innerHeight - 12 && G.last.bottom - y > G.line - 60; if (two !== both) { both = two; bar.classList.toggle('yields', two); dock.inert = two } }
 let stale = true
 const later = (e) => { if (e?.type !== 'scroll') stale = true; tick ||= requestAnimationFrame(() => { tick = 0; if (stale) { stale = false; read() } else if (G && !$('#start').hidden) glide(); G && land() }) }
-addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); new ResizeObserver(later).observe($('#start'))
+addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); new ResizeObserver(later).observe($('#start')); document.fonts?.ready.then(later)
 const EASE = 'cubic-bezier(.22,1,.36,1)'
 // The first lines of a long list stay in sight, and its button opens the rest at one calm pace
 const longer = (btn, list, few) => { btn.onclick = () => { const on = btn.ariaExpanded !== 'true', from = list.offsetHeight; btn.ariaExpanded = on; btn.querySelector('span').textContent = on ? 'Show fewer' : few; list.getAnimations().forEach((x) => x.cancel()); list.classList.toggle('brief', !on); const to = list.offsetHeight; read()

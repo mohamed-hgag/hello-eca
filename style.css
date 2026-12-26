@@ -634,3 +634,7 @@ details{transition:background .3s}
 @media(min-width:1000px){.talkbit .q1{top:28px}.talkbit .q2{top:22px}.talkbit .t1{height:calc(100% - 116px)}.talkbit .t2{height:calc(100% - 124px)}}
 /* On phones the front page's bar is almost solid, so the costly blur behind it is left out */
 @media(max-width:999px){.main{--glass:rgb(255 255 255/.97)}[data-theme=dark] .main{--glass:rgb(20 27 68/.97)}.main.on,.main.open{backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Someone who sets very large text on the phone: letters grow with it as far as the screen allows, and the bar keeps one line */
+@media(max-width:759px){html{font-size:min(100%,5.4vw)}}
+@media(max-width:19.9em){#map .name2{display:none}.clock-s{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;white-space:normal}}
+@media(max-width:17.5em){.main .name2{display:none}.main>.btn{padding-inline:16px}.says2{font-size:16px!important}.says2 b{font-size:20px!important}}
