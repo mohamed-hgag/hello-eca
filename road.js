@@ -70,7 +70,7 @@ const FLAKE = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10V1
 const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`
 const tally = (i, P, k) => { const pts = TRIP.points(), total = P.lessons.length, left = total - k, S = TRIP.streak(), lit = TRIP.log.includes(DAY(0)), now = new Date(), soon = new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString('en', { month: 'long' }); TRIP.days = S.run
   count($('#days'), S.run); count($('#points'), pts); $('#dayword').textContent = S.run === 1 ? 'day' : 'days'
-  const chip = $('.stat.st1'); chip.classList.toggle('unlit', !lit); chip.classList.toggle('ice', !!S.froze && !lit); $('#lamp').innerHTML = S.froze && !lit ? iced() : lantern(0, 0, 1, LAMPS[0])
+  const chip = $('.stat.st1'); chip.classList.toggle('unlit', !lit); chip.classList.toggle('ice', !!S.froze && !lit); $('#lamp').innerHTML = (S.froze && !lit ? iced() : lantern(0, 0, 1, LAMPS[0])).replace('M0 -46V', 'M0 -39V')
   $('.tally').ariaLabel = `${many(S.run, 'day')} in a row, ${many(pts, 'point')}. Show my progress`
   $('#tdays').innerHTML = `<b>${S.run}</b> ${S.run === 1 ? 'day' : 'days'} in a row`
   $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map((b, x) => { const on = TRIP.log.includes(DAY(b)), ice = !on && S.iced.has(DAY(b)), d = new Date(DAY(b) + 'T12:00'); return `<li class="${on ? 'lit' : ice ? 'ice' : ''}${b ? '' : ' today'}"><svg viewBox="-20 -48 40 94" aria-hidden="true">${ice ? iced() : lantern(0, 0, 1, LAMPS[x % 3])}</svg><span>${b ? d.toLocaleDateString('en', { weekday: 'short' }) : 'Today'}</span><em class="sr2">${on ? 'practised' : ice ? 'frozen, still counted' : 'not yet'}</em></li>` }).join('')

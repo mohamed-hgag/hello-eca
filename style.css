@@ -621,9 +621,10 @@ details{transition:background .3s}
 @media(min-width:1000px) and (max-height:899px){#choose .speak .says2{left:calc(var(--cx) + var(--ih)*.27);bottom:calc(100% - 82px);padding:5px 15px 7px}#choose .speak .says2 b{font-size:1.1875rem}}
 /* On a phone two rows of words stand above the friends: a thread ties the upper ones to the one who says them */
 @media(max-width:699px){.crowd .c-nour p{bottom:calc(100% + 56px)}.crowd .c-hoda p{bottom:calc(100% + 48px)}.crowd :is(.c-nour,.c-hoda) p::after{display:block;top:calc(100% - 1px);bottom:auto;width:2.5px;height:46px;margin:0;border-radius:2px;rotate:none}.crowd .c-nour p::after{left:64%}.crowd .c-hoda p::after{height:40px}}
-/* The front page has one main button. On a phone it rides up with the page and lands in the top bar; on a computer it scrolls away and the bar then shows its own */
-.ride{gap:0}.ride.rides{z-index:10}.ride span{translate:calc(min(1,var(--q,0)*2)*var(--tail,0px)) 0}.ride .w1{scale:calc(1 - var(--q,0)*.105)}.ride .w2{opacity:calc(1 - var(--q,0)*7)}.ride.off::after{display:none}.ride.gone{opacity:0;pointer-events:none}.main.open{z-index:11}
+/* The front page has one main button. On a phone it leaps from the page into the top bar; on a computer it scrolls away and the bar then shows its own */
+.ride{gap:0}.ride.gone{visibility:hidden}.ride.air{z-index:10}.main.open{z-index:11}
 .main>.btn{visibility:hidden}.main.landed>.btn{visibility:visible;transition:opacity .3s,scale .4s var(--ease),visibility .3s,background .25s}
+.btn.air{visibility:hidden!important;transition:none!important}.wing{position:absolute;inset:0;visibility:visible}.wing>*{position:absolute;left:0;top:0;will-change:transform}.wing i{border-radius:50%;background:var(--brand)}.wing i:nth-child(2){width:100px;border-radius:0}.wing b{font-weight:inherit;white-space:pre}
 .main.calm:not(.landed)>.btn,.main.yields>.btn{visibility:hidden;opacity:0;scale:.9;transition:opacity .25s,scale .3s var(--ease),visibility .25s}
 @media(min-width:1000px){.main .menu{transition:translate .45s var(--ease)}.main:not(.landed) .menu,.main.yields .menu{translate:92px 0}}
 /* On a phone the lantern and the points are smaller, with the same space around each; the tap area stays 44px high */
@@ -631,3 +632,5 @@ details{transition:background .3s}
 /* Use it: the replies keep clear of the line above them and of the hair below them */
 @media(min-width:481px) and (max-width:999px){.talkbit .q2{top:26px}}
 @media(min-width:1000px){.talkbit .q1{top:28px}.talkbit .q2{top:22px}.talkbit .t1{height:calc(100% - 116px)}.talkbit .t2{height:calc(100% - 124px)}}
+/* On phones the front page's bar is almost solid, so the costly blur behind it is left out */
+@media(max-width:999px){.main{--glass:rgb(255 255 255/.97)}[data-theme=dark] .main{--glass:rgb(20 27 68/.97)}.main.on,.main.open{backdrop-filter:none;-webkit-backdrop-filter:none}}

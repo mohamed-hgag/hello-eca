@@ -102,28 +102,47 @@ $('.hello').onclick = () => { const dawn = $('#dawn'), dark = root.dataset.theme
 let over = null
 const pill = () => { const a = over || links.find((x) => x.ariaCurrent); nav.classList.toggle('fresh', !+nav.style.getPropertyValue('--o')); if (a) { nav.style.setProperty('--x', a.offsetLeft + 'px'); nav.style.setProperty('--w', a.offsetWidth + 'px') } nav.style.setProperty('--o', a ? 1 : 0) }
 links.forEach((a) => { a.onpointerenter = () => { over = a; pill() } }); nav.onpointerleave = () => { over = null; pill() }
-const read = () => { if ($('#start').hidden) return
-  const max = root.scrollHeight - innerHeight, mid = innerHeight * .45
-  bar.classList.toggle('on', scrollY > 24); bar.style.setProperty('--read', Math.min(1, Math.max(0, scrollY / max)).toFixed(4))
-  const now = links.findLast((a) => $('#' + a.dataset.to).getBoundingClientRect().top < mid), past = now && $('#' + now.dataset.to).getBoundingClientRect().bottom < mid
-  links.forEach((a) => { a.ariaCurrent = a === now && !past ? 'true' : null }); pill()
-  const stops = $('.stops:not([hidden])'), rows = [...stops.children].filter((r) => r.offsetParent)
-  const mids = rows.map((r) => r.offsetTop + r.firstChild.offsetTop + 31), len = mids.at(-1) - mids[0], road = stops.dataset.list === 'speak', sew = road ? (TRIP.open - 1) / Math.max(1, rows.length - 1) : !VISIT_OPEN ? 0 : still ? 1 : Math.min(1, Math.max(0, (innerHeight * .66 - stops.getBoundingClientRect().top - mids[0]) / len))
-  stops.style.setProperty('--head', mids[0] + 'px'); stops.style.setProperty('--tail', stops.offsetHeight - mids.at(-1) + 'px'); stops.style.setProperty('--sew', sew.toFixed(4)); rows.forEach((r, i) => r.classList.toggle('lit', mids[i] - mids[0] <= sew * len + 2 && (road || sew > 0))) }
+// Everything is measured once, when the page opens or changes its size. While the page scrolls, numbers are only compared, and nothing is written unless it has changed
+let G = null
+const ring = $('.main .ring'), ride = $('.ride'), dock = $('.main>.btn'), demoed = $('.show'), lastBtn = $('#dawn .cta .btn')
+const size = () => { const at = scrollY, box = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + at, bottom: r.bottom + at } }
+  const stops = $('.stops:not([hidden])'), rows = [...stops.children].filter((r) => r.offsetParent), mids = rows.map((r) => r.offsetTop + r.firstChild.offsetTop + 31), len = mids.at(-1) - mids[0], road = stops.dataset.list === 'speak', r = box(ride)
+  G = { max: root.scrollHeight - innerHeight, secs: links.map((a) => box($('#' + a.dataset.to))), stops, rows, mids, len, road, from: box(stops).top, ride: r, last: box(lastBtn), line: bar.getBoundingClientRect().bottom,
+    // Where the words stand beside the phone, a flying button would cross it: there it scrolls away as usual, and the bar shows its own once it has passed
+    calm: still || box(demoed).top < r.bottom }
+  stops.style.setProperty('--head', mids[0] + 'px'); stops.style.setProperty('--tail', stops.offsetHeight - mids.at(-1) + 'px'); bar.classList.toggle('calm', G.calm) }
+const glide = () => { const y = scrollY, mid = y + innerHeight * .45, on = y > 24, part = Math.round(Math.min(1, Math.max(0, y / G.max)) * 400) / 400
+  if (on !== G.on) bar.classList.toggle('on', G.on = on)
+  if (part !== G.part) ring.style.setProperty('--read', G.part = part)
+  const i = G.secs.findLastIndex((s) => s.top < mid), now = i < 0 || G.secs[i].bottom < mid ? null : links[i]
+  if (now !== G.now) { G.now = now; links.forEach((a) => { a.ariaCurrent = a === now ? 'true' : null }); pill() }
+  const sew = G.road ? (TRIP.open - 1) / Math.max(1, G.rows.length - 1) : !VISIT_OPEN ? 0 : still ? 1 : Math.min(1, Math.max(0, (y + innerHeight * .66 - G.from - G.mids[0]) / G.len))
+  if (sew !== G.sew) { G.sew = sew; G.stops.style.setProperty('--sew', sew.toFixed(4)); G.rows.forEach((r, n) => r.classList.toggle('lit', G.mids[n] - G.mids[0] <= sew * G.len + 2 && (G.road || sew > 0))) } }
+const read = () => { if ($('#start').hidden) return; size(); glide() }
 let tick = 0
-// One main button only. The page itself carries it up, and on the way it grows small and lands in its place in the top bar. While the same button at the end of the page is on screen, the one in the bar steps aside
-const ride = $('.ride'), dock = $('.main>.btn')
-const land = () => { if ($('#start').hidden) return
-  const c = ride.parentElement, r = c.getBoundingClientRect(), w = ride.offsetWidth, h = ride.offsetHeight, x = r.left + ride.offsetLeft - c.offsetLeft, y = r.top + ride.offsetTop - c.offsetTop, t = dock.getBoundingClientRect()
-  // Where the words stand beside the phone, the ride would cross it: there the button scrolls away as usual, and the bar shows its own once it has passed
-  const calm = still || $('.show').getBoundingClientRect().top < y + h, p = calm ? 0 : Math.min(1, Math.max(0, scrollY / (y + h / 2 + scrollY - t.top - t.height / 2))), q = p * p * (3 - 2 * p), up = calm ? y + h < 16 : p > .995
-  const last = $('#dawn .cta .btn').getBoundingClientRect(), both = up && last.top < innerHeight - 12 && last.bottom > t.top
-  bar.classList.toggle('calm', calm); bar.classList.toggle('landed', up); bar.classList.toggle('yields', both); dock.inert = both
-  ride.classList.toggle('rides', !calm); ride.classList.toggle('off', p > 0); ride.classList.toggle('gone', up && !calm)
-  ride.style.transform = p ? `translateX(${(q * (t.left + t.width / 2 - x - w / 2)).toFixed(1)}px)` : ''
-  ride.style.clipPath = p ? `inset(${(q * (h - t.height) / 2).toFixed(1)}px ${(q * (w - t.width) / 2).toFixed(1)}px round 99px)` : ''
-  ride.style.setProperty('--q', q.toFixed(4)); ride.style.setProperty('--tail', ride.lastElementChild.offsetWidth / 2 + 'px') }
-const later = () => { tick ||= requestAnimationFrame(() => { tick = 0; read(); land() }) }
+// One main button only. The page carries it up, and when it meets the top bar it leaps into its place there, once, with a soft spring. The leap has its own clock and only moves and scales flat pieces, so it stays smooth however fast the page scrolls. While the same button at the end of the page is on screen, the one in the bar steps aside
+let up = null, both = null, wing = null
+const SPRING = 'cubic-bezier(.32,1.28,.46,1)', LEAP = 480
+const leap = (host, from, word) => { const a = host.getBoundingClientRect(), h = a.height, other = host === dock ? ride : dock, el = document.createElement('span'); el.className = 'wing'; el.ariaHidden = 'true'
+  el.innerHTML = '<i></i><i></i><i></i><b></b><b></b>'; const [L, M, R, one, two] = el.children, [w1, w2] = ride.children; one.textContent = w1.textContent; two.textContent = w2.textContent
+  L.style.width = R.style.width = L.style.height = M.style.height = R.style.height = h + 'px'; host.append(el); host.classList.add('air')
+  const mid = (r) => [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2], put = (x, y, w, tall, s, t = s) => `translate(${(x - w / 2).toFixed(2)}px,${(y - tall / 2).toFixed(2)}px) scale(${s.toFixed(4)},${t.toFixed(4)})`
+  const body = (r) => { const [x, y] = mid(r), s = r.height / h, half = (r.width - r.height) / 2; return [put(x - half, y, h, h, s), put(x, y, 100, h, half * 2 / 100, s), put(x + half, y, h, h, s)] }
+  const big = parseFloat(getComputedStyle(ride).fontSize), small = parseFloat(getComputedStyle(dock).fontSize), mine = host === dock ? small : big, gap = mid(w2.getBoundingClientRect())[0] - mid(w1.getBoundingClientRect())[0]
+  const text = ([x, y], s) => [put(x, y, one.offsetWidth, one.offsetHeight, s), put(x + gap * s * mine / big, y, two.offsetWidth, two.offsetHeight, s)]
+  const place = (b) => b === ride ? text(mid(w1.getBoundingClientRect()), big / mine) : text(mid(dock.getBoundingClientRect()), small / mine)
+  const A = [...body(from), ...(word ? text(mid(word), word.height / one.offsetHeight) : place(other))], Z = [...body(a), ...place(host)], how = { duration: LEAP, easing: SPRING, fill: 'both' }
+  const run = [...el.children].map((x, n) => x.animate([{ transform: A[n] }, { transform: Z[n] }], how)); two.animate(host === dock ? [{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: LEAP, fill: 'both' })
+  wing = { el, host, L, R, one }; const mine2 = wing; run[0].onfinish = () => { if (wing === mine2) rest() } }
+const rest = () => { if (!wing) return; wing.host.classList.remove('air'); wing.el.remove(); wing = null }
+const land = () => { if ($('#start').hidden) { rest(); up = null; return }
+  const y = scrollY, top = G.ride.top - y, was = up; up = G.calm ? G.ride.bottom - y < 16 : was ? top < G.line + 10 : top < G.line - 4
+  if (up !== was) { const seen = was !== null && !G.calm && G.ride.bottom - y > -160 && top < innerHeight; let from, word
+    if (seen) { if (wing) { const l = wing.L.getBoundingClientRect(), r = wing.R.getBoundingClientRect(); from = new DOMRect(l.left, l.top, r.right - l.left, l.height); word = wing.one.getBoundingClientRect() } else from = (up ? ride : dock).getBoundingClientRect() }
+    rest(); bar.classList.toggle('landed', up); ride.classList.toggle('gone', up && !G.calm); if (seen) leap(up ? dock : ride, from, word) }
+  const two = up && G.last.top - y < innerHeight - 12 && G.last.bottom - y > G.line - 60; if (two !== both) { both = two; bar.classList.toggle('yields', two); dock.inert = two } }
+let stale = true
+const later = (e) => { if (e?.type !== 'scroll') stale = true; tick ||= requestAnimationFrame(() => { tick = 0; if (stale) { stale = false; read() } else if (G && !$('#start').hidden) glide(); G && land() }) }
 addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); new ResizeObserver(later).observe($('#start'))
 const EASE = 'cubic-bezier(.22,1,.36,1)'
 // The first lines of a long list stay in sight, and its button opens the rest at one calm pace
@@ -183,8 +202,9 @@ folds(); narrow.addEventListener('change', folds)
 $$('.stops').forEach((l) => l.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li || !narrow.matches) return
   const was = li.offsetHeight, on = li.classList.toggle('open'); li.querySelector('.fold').ariaExpanded = on
   if (!still) li.animate({ height: [was + 'px', li.offsetHeight + 'px'], overflow: ['clip', 'clip'] }, { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' }) }))
-// Pictures never wait for the scroll: every one, on every page, is fetched and decoded as soon as the site opens
-const ready = () => { const more = ['grill', 'metro', 'home', 'p-pharmacist'].map((n) => { const m = new Image(); m.src = `img/${n}.webp`; return m }); window.kept = [...document.images, ...more]; kept.forEach((m) => m.decode?.().catch(() => {})) }
+// Pictures never wait for the scroll: they are decoded early, but one after the other and in the order of the page, so that a phone stays quick while the site opens
+const ready = async () => { const first = [...document.images].filter((m) => m.offsetWidth), rest = [...document.images].filter((m) => !m.offsetWidth && m.getAttribute('src')), more = TRIAL ? [] : ['grill', 'metro', 'home', 'p-pharmacist'].map((n) => { const m = new Image(); m.src = `img/${n}.webp`; return m })
+  window.kept = more; for (const m of [...first, ...rest, ...more]) { await m.decode?.().catch(() => {}); await new Promise((r) => setTimeout(r, 40)) } }
 document.readyState === 'complete' ? ready() : addEventListener('load', ready)
 
 pick(track)
