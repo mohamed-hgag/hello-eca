@@ -624,7 +624,7 @@ details{transition:background .3s}
 /* The front page has one main button. On a phone it leaps from the page into the top bar; on a computer it scrolls away and the bar then shows its own */
 .ride{gap:0}.ride.gone{visibility:hidden}.ride.air{z-index:10}.main.open{z-index:11}
 .main>.btn{visibility:hidden}.main.landed>.btn{visibility:visible;transition:opacity .3s,scale .4s var(--ease),visibility .3s,background .25s}
-.btn.air{visibility:hidden!important;transition:none!important}.wing{position:absolute;inset:0;visibility:visible}.wing>*{position:absolute;left:0;top:0;will-change:transform}.wing i{border-radius:50%;background:var(--brand)}.wing i:nth-child(2){width:100px;border-radius:0}.wing b{font-weight:inherit;white-space:pre}
+.btn.air{visibility:hidden!important;transition:none!important}.btn.still{visibility:visible!important;transition:none!important}.wing{position:absolute;inset:0;visibility:visible}.wing>*{position:absolute;left:0;top:0;will-change:transform}.wing i{border-radius:50%;background:var(--brand)}.wing i:nth-child(2){width:100px;border-radius:0}.wing b{font-weight:inherit;white-space:pre}
 .main.calm:not(.landed)>.btn,.main.yields>.btn{visibility:hidden;opacity:0;scale:.9;transition:opacity .25s,scale .3s var(--ease),visibility .25s}
 @media(min-width:1000px){.main .menu{transition:translate .45s var(--ease)}.main:not(.landed) .menu,.main.yields .menu{translate:92px 0}}
 /* On a phone the lantern and the points are smaller, with the same space around each; the tap area stays 44px high */

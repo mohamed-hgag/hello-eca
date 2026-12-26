@@ -126,15 +126,18 @@ const SPRING = 'cubic-bezier(.32,1.28,.46,1)', LEAP = 480
 const leap = (host, from, word) => { const a = host.getBoundingClientRect(), h = a.height, other = host === dock ? ride : dock, el = document.createElement('span'); el.className = 'wing'; el.ariaHidden = 'true'
   el.innerHTML = '<i></i><i></i><i></i><b></b><b></b>'; const [L, M, R, one, two] = el.children, [w1, w2] = ride.children; one.textContent = w1.textContent; two.textContent = w2.textContent
   L.style.width = R.style.width = L.style.height = M.style.height = R.style.height = h + 'px'; host.append(el); host.classList.add('air')
-  const mid = (r) => [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2], put = (x, y, w, tall, s, t = s) => `translate(${(x - w / 2).toFixed(2)}px,${(y - tall / 2).toFixed(2)}px) scale(${s.toFixed(4)},${t.toFixed(4)})`
+  const mid = (r) => [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2], put = (x, y, w, tall, s, t = s) => `translate(${(x - w / 2).toFixed(3)}px,${(y - tall / 2).toFixed(3)}px) scale(${s.toFixed(4)},${t.toFixed(4)})`
   const body = (r) => { const [x, y] = mid(r), s = r.height / h, half = (r.width - r.height) / 2; return [put(x - half, y, h, h, s), put(x, y, 100, h, half * 2 / 100, s), put(x + half, y, h, h, s)] }
   const big = parseFloat(getComputedStyle(ride).fontSize), small = parseFloat(getComputedStyle(dock).fontSize), mine = host === dock ? small : big, gap = mid(w2.getBoundingClientRect())[0] - mid(w1.getBoundingClientRect())[0]
-  const text = ([x, y], s) => [put(x, y, one.offsetWidth, one.offsetHeight, s), put(x + gap * s * mine / big, y, two.offsetWidth, two.offsetHeight, s)]
+  const W1 = one.getBoundingClientRect(), W2 = two.getBoundingClientRect()
+  const text = ([x, y], s) => [put(x, y, W1.width, W1.height, s), put(x + gap * s * mine / big, y, W2.width, W2.height, s)]
   const place = (b) => b === ride ? text(mid(w1.getBoundingClientRect()), big / mine) : text(mid(dock.getBoundingClientRect()), small / mine)
-  const A = [...body(from), ...(word ? text(mid(word), word.height / one.offsetHeight) : place(other))], Z = [...body(a), ...place(host)], how = { duration: LEAP, easing: SPRING, fill: 'both' }
+  const A = [...body(from), ...(word ? text(mid(word), word.height / W1.height) : place(other))], Z = [...body(a), ...place(host)], how = { duration: LEAP, easing: SPRING, fill: 'both' }
   const run = [...el.children].map((x, n) => x.animate([{ transform: A[n] }, { transform: Z[n] }], how)); two.animate(host === dock ? [{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: LEAP, fill: 'both' })
-  wing = { el, host, L, R, one }; const mine2 = wing; run[0].onfinish = () => { if (wing === mine2) rest() } }
-const rest = () => { if (!wing) return; wing.host.classList.remove('air'); wing.el.remove(); wing = null }
+  wing = { el, host, L, R, one }; const mine2 = wing;
+  // The real button is shown first, under the flying one, which then melts away on top of it: nothing blinks and no letter jumps
+  run[0].onfinish = () => { if (wing !== mine2) return; host.classList.add('still'); host.classList.remove('air'); el.animate({ opacity: [1, 1, 0] }, { duration: 200, fill: 'both' }).onfinish = () => { if (wing === mine2) rest() } } }
+const rest = () => { if (!wing) return; wing.host.classList.remove('air', 'still'); wing.el.remove(); wing = null }
 const land = () => { if ($('#start').hidden) { rest(); up = null; return }
   const y = scrollY, top = G.ride.top - y, was = up; up = G.calm ? G.ride.bottom - y < 16 : was ? top < G.line + 10 : top < G.line - 4
   if (up !== was) { const seen = was !== null && !G.calm && G.ride.bottom - y > -160 && top < innerHeight; let from, word
