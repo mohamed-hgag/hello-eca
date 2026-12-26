@@ -137,3 +137,5 @@
 /* the calm top of the journey: one line, one main button, and All paths beside it */
 #map.trial :is(.skipping,#skiptip,#skipwrap,.pocket){display:none}#map.trial .head{padding-bottom:36px}#map .lead{max-width:44rem}
 @media(min-width:760px){#map.trial .starts{grid-template-columns:auto auto;min-width:0;gap:12px}#map.trial .starts .btn{padding-inline:26px;font-size:1rem}#map.trial .head{padding-bottom:48px}}
+/* The fold hides only what is above and below it, so a card that grows under the mouse keeps its round sides */
+.phase>.slide>div{overflow:visible clip}

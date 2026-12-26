@@ -11,12 +11,12 @@ const NOW = {
     ['On the way', [
       { en: 'Follow the location, please', ar: 'على اللوكيشن لو سمحت', fr: 'Ala el-location law samaht', tip: 'The everyday phrase for app drivers.' },
       { en: 'Could you slow down a bit?', ar: 'ممكن تهدي السرعة شوية؟', fr: 'Momken tehaddi el-sor’a shwaya?', tip: 'Polite and firm.' },
-      { en: 'Could you turn on the AC?', ar: 'ممكن تشغل التكييف؟', fr: 'Momken teshaghghal el-takyif?', tip: 'El-takyif is the AC. You’ll want it on a warm day.' },
+      { en: 'Could you turn on the AC?', ar: 'ممكن تشغل التكييف؟', fr: 'Momken teshaghghal el-takyeef?', tip: 'El-takyeef is the AC. You’ll want it on a warm day.' },
       { en: 'This street is so crowded', ar: 'الشارع ده زحمة أوي', fr: 'El-share’ da zahma awi', tip: 'Zahma, traffic, comes up every day in Egypt.' },
       { en: 'Could you turn around here?', ar: 'ممكن تلف من هنا؟', fr: 'Momken teleff men hena?', tip: 'Useful when you’re close to your door.' }]],
     ['When you arrive', [
       { en: 'Here is good, on the side please', ar: 'هنا تمام، على جنب لو سمحت', fr: 'Hena tamam, ala gamb law samaht', tip: 'Ala gamb, on the side, is the golden phrase to stop.' },
-      { en: 'Don’t you have change?', ar: 'مفيش فكة؟', fr: 'Mafish fakka?', tip: 'Common when you pay with a big note.' },
+      { en: 'Don’t you have change?', ar: 'مفيش فكة؟', fr: 'Mafeesh fakka?', tip: 'Common when you pay with a big note.' },
       { en: 'Bless your hands, safe roads', ar: 'تسلم إيدك، ربنا يستر طريقك', fr: 'Teslam edak, rabbena yestor tari’ak', tip: 'A warm goodbye for drivers.' }]]],
     hear: { ar: 'حاضر، ربنا يوصلك بالسلامة!', fr: 'Hader, rabbena ywassalak bel-salama!', en: 'Sure, may God get you there safely!' } },
   cafe: { host: 'nour', groups: [
@@ -44,7 +44,7 @@ const NOW = {
       { en: 'I need to go to a hospital', ar: ['محتاج أروح مستشفى', 'محتاجة أروح مستشفى'], fr: ['Mehtag aroh mostashfa', 'Mehtaga aroh mostashfa'], tip: 'Works with a taxi driver too.' }],
     groups: [
     ['What you need', [
-      { en: 'I need medicine for _', ar: ['لو سمحت، عايز دواء _', 'لو سمحت، عايزة دواء _'], fr: ['Law samaht, ayiz dawa _', 'Law samaht, ayza dawa _'], tip: 'Dawa is the everyday word for medicine.', pick: [['a headache', 'للصداع', 'lel-soda’'], ['a cold', 'للبرد', 'lel-bard'], ['a cough', 'للكحة', 'lel-kohha']] },
+      { en: 'I need medicine for _', ar: ['لو سمحت، عايز دواء _', 'لو سمحت، عايزة دواء _'], fr: ['Law samaht, aayez dawa _', 'Law samaht, aayza dawa _'], tip: 'Dawa is the everyday word for medicine.', pick: [['a headache', 'للصداع', 'lel-soda’'], ['a cold', 'للبرد', 'lel-bard'], ['a cough', 'للكحة', 'lel-kohha']] },
       { en: 'Could I get a painkiller for a headache?', ar: 'ممكن مسكن للصداع؟', fr: 'Momken mosakken lel-soda’?', tip: 'Mosakken is a painkiller.' },
       { en: 'I need plasters or gauze', ar: ['محتاج لزقة جروح أو شاش', 'محتاجة لزقة جروح أو شاش'], fr: ['Mehtag laza’et goroh aw shash', 'Mehtaga laza’et goroh aw shash'], tip: 'For small cuts and blisters.' },
       { en: 'Is there a pharmacist here?', ar: 'في صيدلي هنا؟', fr: 'Fe saydali hena?', tip: 'In Egypt people often ask the pharmacist first.' }]],
