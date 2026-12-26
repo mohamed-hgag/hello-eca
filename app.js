@@ -75,7 +75,7 @@ const goTo = (id) => { const t = $('#' + id); scrollTo({ top: t.getBoundingClien
 $$('[data-to]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(a.dataset.to) }))
 const LEAD = { speak: 'Seven phases, from hello to long conversations. Tap a lock to see a phrase from it.', visit: 'Four modules, in the order of your trip. Coming soon. Tap a lock to see a phrase from it.' }
 // The choice is asked once: after it, the button leads straight to the map. It says Continue only to a learner who opened a first lesson.
-const invite = () => { if (!chosen) return; const on = TRIP.log.length > 0; $$('[data-start]').forEach((b) => { b.hash = 'map'; if (on) b.textContent = b.matches('.small') ? 'Continue' : 'Continue the journey' }) }
+const invite = () => { if (!chosen) return; const on = TRIP.log.length > 0; $$('[data-start]').forEach((b) => { b.hash = 'map'; if (on) b.matches('.ride') ? b.firstElementChild.textContent = 'Continue' : b.textContent = b.matches('.small') ? 'Continue' : 'Continue the journey' }) }
 addEventListener('hashchange', invite)
 const pick = (t, keep) => { track = t
   if (keep) { chosen = true; try { localStorage.setItem('eca-chosen', t) } catch {} }
@@ -111,7 +111,19 @@ const read = () => { if ($('#start').hidden) return
   const mids = rows.map((r) => r.offsetTop + r.firstChild.offsetTop + 31), len = mids.at(-1) - mids[0], road = stops.dataset.list === 'speak', sew = road ? (TRIP.open - 1) / Math.max(1, rows.length - 1) : !VISIT_OPEN ? 0 : still ? 1 : Math.min(1, Math.max(0, (innerHeight * .66 - stops.getBoundingClientRect().top - mids[0]) / len))
   stops.style.setProperty('--head', mids[0] + 'px'); stops.style.setProperty('--tail', stops.offsetHeight - mids.at(-1) + 'px'); stops.style.setProperty('--sew', sew.toFixed(4)); rows.forEach((r, i) => r.classList.toggle('lit', mids[i] - mids[0] <= sew * len + 2 && (road || sew > 0))) }
 let tick = 0
-const later = () => { tick ||= requestAnimationFrame(() => { tick = 0; read() }) }
+// One main button only. The page itself carries it up, and on the way it grows small and lands in its place in the top bar. While the same button at the end of the page is on screen, the one in the bar steps aside
+const ride = $('.ride'), dock = $('.main>.btn')
+const land = () => { if ($('#start').hidden) return
+  const c = ride.parentElement, r = c.getBoundingClientRect(), w = ride.offsetWidth, h = ride.offsetHeight, x = r.left + ride.offsetLeft - c.offsetLeft, y = r.top + ride.offsetTop - c.offsetTop, t = dock.getBoundingClientRect()
+  // Where the words stand beside the phone, the ride would cross it: there the button scrolls away as usual, and the bar shows its own once it has passed
+  const calm = still || $('.show').getBoundingClientRect().top < y + h, p = calm ? 0 : Math.min(1, Math.max(0, scrollY / (y + h / 2 + scrollY - t.top - t.height / 2))), q = p * p * (3 - 2 * p), up = calm ? y + h < 16 : p > .995
+  const last = $('#dawn .cta .btn').getBoundingClientRect(), both = up && last.top < innerHeight - 12 && last.bottom > t.top
+  bar.classList.toggle('calm', calm); bar.classList.toggle('landed', up); bar.classList.toggle('yields', both); dock.inert = both
+  ride.classList.toggle('rides', !calm); ride.classList.toggle('off', p > 0); ride.classList.toggle('gone', up && !calm)
+  ride.style.transform = p ? `translateX(${(q * (t.left + t.width / 2 - x - w / 2)).toFixed(1)}px)` : ''
+  ride.style.clipPath = p ? `inset(${(q * (h - t.height) / 2).toFixed(1)}px ${(q * (w - t.width) / 2).toFixed(1)}px round 99px)` : ''
+  ride.style.setProperty('--q', q.toFixed(4)); ride.style.setProperty('--tail', ride.lastElementChild.offsetWidth / 2 + 'px') }
+const later = () => { tick ||= requestAnimationFrame(() => { tick = 0; read(); land() }) }
 addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); new ResizeObserver(later).observe($('#start'))
 const EASE = 'cubic-bezier(.22,1,.36,1)'
 // The first lines of a long list stay in sight, and its button opens the rest at one calm pace

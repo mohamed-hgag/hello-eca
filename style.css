@@ -610,3 +610,19 @@ details{transition:background .3s}
 @media(max-width:699px){:is(#choose,#map,#now) .bar .logo{flex:0 1 auto;flex-wrap:wrap;align-content:start;min-width:38px;height:44px;row-gap:12px;overflow:clip;overflow-clip-margin:3px}:is(#choose,#map,#now) .bar .logo .mark{width:38px;height:44px;flex:none}:is(#choose,#map,#now) .bar>:not(.logo){flex-shrink:0}}
 /* the two paths stand alone on their page, and the woven band closes it at the bottom of the screen */
 #choose:not([hidden]){display:flex;flex-direction:column;min-height:100svh}#choose #tracks{flex:1 0 auto;padding-bottom:64px}#choose .band{flex:none}@media(min-width:760px){#choose #tracks{padding-bottom:80px}}
+/* Everyone but Tom and Ali is drawn turned to the left. Where the words stand on their other side, they turn round to them */
+:is(#phost,.speak .scene>img,.askcard>img,.exam>img,.hear>img,#tscene>img,.sc>img,.ta>img):is([src*="p-nour"],[src*="p-pharmacist"],[src*="p-hoda"],[src*="p-sayed"]){scale:-1 1}
+/* On a lesson card the name is on the left: Tom and Ali, drawn turned to the right, turn round to look at it */
+.pic2 img:is([src*="p-tom"],[src*="p-ali"]){scale:-1 1}.pic2 img[src*="p-tom"]{translate:-38% 0}
+/* Her words stand beside her face, just above the open hand, with the sharp corner towards her mouth */
+#choose .speak .scene{--ih:226px;--cx:30%;height:262px}#choose .speak .scene>img{height:var(--ih);left:var(--cx)}#choose .speak .says2{top:auto;right:auto;left:calc(var(--cx) + var(--ih)*.15);bottom:min(calc(var(--ih)*.71),calc(100% - 94px))}
+@media(max-width:359px){#choose .speak .scene{--ih:206px;--cx:25%;height:240px}#choose .speak .says2{padding:6px 12px 8px;font-size:.875rem}#choose .speak .says2 b{font-size:1.0625rem}}
+@media(min-width:760px){#choose .speak .scene{--ih:clamp(168px,25svh,272px);--cx:24%;height:clamp(190px,28svh,340px)}}@media(min-width:1100px){#choose .speak .scene{--cx:32%}}
+@media(min-width:1000px) and (max-height:899px){#choose .speak .says2{left:calc(var(--cx) + var(--ih)*.27);bottom:calc(100% - 82px);padding:5px 15px 7px}#choose .speak .says2 b{font-size:1.1875rem}}
+/* On a phone two rows of words stand above the friends: a thread ties the upper ones to the one who says them */
+@media(max-width:699px){.crowd .c-nour p{bottom:calc(100% + 56px)}.crowd .c-hoda p{bottom:calc(100% + 48px)}.crowd :is(.c-nour,.c-hoda) p::after{display:block;top:calc(100% - 1px);bottom:auto;width:2.5px;height:46px;margin:0;border-radius:2px;rotate:none}.crowd .c-nour p::after{left:64%}.crowd .c-hoda p::after{height:40px}}
+/* The front page has one main button. On a phone it rides up with the page and lands in the top bar; on a computer it scrolls away and the bar then shows its own */
+.ride{gap:0}.ride.rides{z-index:10}.ride span{translate:calc(min(1,var(--q,0)*2)*var(--tail,0px)) 0}.ride .w1{scale:calc(1 - var(--q,0)*.105)}.ride .w2{opacity:calc(1 - var(--q,0)*7)}.ride.off::after{display:none}.ride.gone{opacity:0;pointer-events:none}.main.open{z-index:11}
+.main>.btn{visibility:hidden}.main.landed>.btn{visibility:visible;transition:opacity .3s,scale .4s var(--ease),visibility .3s,background .25s}
+.main.calm:not(.landed)>.btn,.main.yields>.btn{visibility:hidden;opacity:0;scale:.9;transition:opacity .25s,scale .3s var(--ease),visibility .25s}
+@media(min-width:1000px){.main .menu{transition:translate .45s var(--ease)}.main:not(.landed) .menu,.main.yields .menu{translate:92px 0}}

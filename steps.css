@@ -81,3 +81,10 @@ body:has(#practise:not([hidden])){--page:#fff}[data-theme=dark] body:has(#practi
 /* the star keeps clear of the sound button when the bar is full */#pseam{margin-right:10px}
 /* the smallest phones: a slightly smaller host, so his words never touch his arm */
 @media(max-width:359px){#pthem{left:39%}.qstage:has(.says3:not([hidden])) img{height:90%;left:16%}}
+/* Nour's open hand reaches towards the bubble, so she stands a little further from it */
+.qstage:has(.says3:not([hidden])) #phost[src*="p-nour"]{left:20%}@media(max-width:599px){.qstage #phost[src*="p-nour"]{height:min(100%,300px)}}@media(max-width:359px){.qstage:has(.says3:not([hidden])) #phost[src*="p-nour"]{left:17%;height:82%}}@media(min-width:1000px){.qstage:has(.says3:not([hidden])) #phost[src*="p-nour"]{left:25%;height:min(100%,470px)}}@media(min-width:1000px) and (max-width:1199px){.qstage:has(.says3:not([hidden])) #phost[src*="p-nour"]{height:min(100%,410px)}}
+@media(min-width:1000px){#pthem:not(:has(.shown)){margin-left:-18px}}
+@media(min-width:600px) and (max-width:999px){.qstage:has(.says3:not([hidden])) #phost{left:27%}.qstage:has(.says3:not([hidden])) #phost[src*="p-nour"]{left:26%}}
+/* no word left alone on a line, and an Arabic answer stays in one piece */
+.pick1 b{white-space:nowrap}.pick1 span,.pick1 i,.qsheet :is(p,span,i){text-wrap:balance}.pick1.one,#when,#pthem,#pthem *{text-wrap:balance}.over #pthem{min-width:148px}
+@media(min-width:380px) and (max-width:430px){.pick1{padding-inline:17px;gap:8px}.pick1 b{font-size:1.25rem}}
