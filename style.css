@@ -641,3 +641,5 @@ details{transition:background .3s}
 @media(max-width:759px){:is(.waygo,.live .btn,#dawn .cta .btn,.words .cta .btn){flex:none;width:min(100%,400px);max-width:none}.words .cta,#dawn .cta{display:flex;justify-content:center;width:auto;padding-inline:0}.words{--in:20px;width:100%;padding-inline:var(--in)}.words .cta{margin-inline:calc(var(--gut) - var(--in))}#map .starts{--go:min(100% + 40px - 2*var(--gut),400px);width:var(--go);max-width:none;margin-inline:calc((100% - var(--go))/2)}}
 /* On the narrowest phones his three facts keep inside the same two lines */
 @media(max-width:374px){.facts li{padding-inline:8px}}@media(max-width:345px){.facts li{padding-inline:4px}}@media(max-width:345px){.words{--in:14px}}
+/* At night a quiet shape on the bar, on a card or on the page needs a lighter blue, or it melts into what is behind it */
+[data-theme=dark]{--seen:#2b3672}[data-theme=dark] .stat.st1.unlit,[data-theme=dark] #flakes i:not(.on),[data-theme=dark] #whole form button,[data-theme=dark] .sewbar,[data-theme=dark] #pthem button{background:var(--seen)}[data-theme=dark] .num4{--quiet:var(--seen)}[data-theme=dark] .stat.unlit #lamp{opacity:.8}

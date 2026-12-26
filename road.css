@@ -139,3 +139,11 @@
 @media(min-width:760px){#map.trial .starts{grid-template-columns:auto auto;min-width:0;gap:12px}#map.trial .starts .btn{padding-inline:26px;font-size:1rem}#map.trial .head{padding-bottom:48px}}
 /* The fold hides only what is above and below it, so a card that grows under the mouse keeps its round sides */
 .phase>.slide>div{overflow:visible clip}
+/* The woven band is a finished ribbon inside the card: it starts and ends with the words above it, with whole diamonds and a sewn edge all round, so the card's round corners never cut it */
+.weft{--hem:#b9174f;inset:auto 20px 20px;border-radius:5px;background-position:0 0;background-repeat:round no-repeat;box-shadow:inset 0 0 0 1.5px var(--hem)}[data-theme=dark] .weft{--hem:#e9b352}
+.ph-head{padding-bottom:62px}.mark3{bottom:42px}.ph-head>.padl{margin-top:-10px}@media(max-width:759px){.mark3{right:8px;height:104px}.phase:not(.locked) .mark3{height:56px;right:20px}}
+@media(min-width:760px){.weft{inset:auto 30px 28px}.ph-head{padding-bottom:78px}.mark3{bottom:50px}.ph-head>.padl{margin-top:-13px}}
+/* Behind a lesson's character the place is sewn in thread only: no dark boxes, and the lines melt away before the card's edge instead of being cut by it */
+.pic2>svg{-webkit-mask:linear-gradient(90deg,#000 70%,transparent 87%);mask:linear-gradient(90deg,#000 70%,transparent 87%)}
+.les.locked .pic2>svg :not(g,.t){display:none}.les.locked .pic2>svg .t{fill:none;stroke:#3c3f4e}[data-theme=dark] .les.locked .pic2>svg .t{stroke:#d5d8ea}
+.les .chip2{white-space:nowrap}@media(max-width:379px){.les.locked .chip2{padding-inline:10px;font-size:.875rem}}
