@@ -24,9 +24,13 @@ const horizons = () => { const h = hero.getBoundingClientRect(), p = $('.iph').g
 new ResizeObserver(horizons).observe(hero)
 // The woven edge of the cloth, one repeat
 const tile = (x, a, b) => at(x, 22, 1, `<path fill="${a}" d="M0 -17L19 0L0 17L-19 0Z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 3" d="M0 -12.500L14 0L0 12.500L-14 0Z"/><path fill="${b}" d="${star(6.5)}"/>`)
-const weave = (ground, edge, a, b, dot) => { const x = `<circle cx="X" cy="11" r="3.5" fill="${dot}"/><circle cx="X" cy="33" r="3.5" fill="${dot}"/>`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="44"><rect width="88" height="44" fill="${ground}"/><rect width="88" height="3" fill="${edge}"/><rect y="41" width="88" height="3" fill="${edge}"/>${tile(22, a, ground)}${tile(66, b, dot)}${[0, 44, 88].map((n) => x.replaceAll('X', n)).join('')}</svg>`)}")` }
-root.style.setProperty('--day-band', weave(C.cot, C.kark, C.kark, C.turq, C.saff))
-root.style.setProperty('--night-band', weave('#121a46', '#e9b352', '#9c2350', '#1d6f7c', '#ffc966'))
+const weave = (ground, edge, a, b, dot, from = 0) => { const x = `<circle cx="X" cy="11" r="3.5" fill="${dot}"/><circle cx="X" cy="33" r="3.5" fill="${dot}"/>`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="44" viewBox="${from} 0 88 44" preserveAspectRatio="none"><rect width="110" height="44" fill="${ground}"/><rect width="110" height="3" fill="${edge}"/><rect y="41" width="110" height="3" fill="${edge}"/>${tile(22, a, ground)}${tile(66, b, dot)}${from ? tile(110, a, ground) : ''}${[0, 44, 88].map((n) => x.replaceAll('X', n)).join('')}</svg>`)}")` }
+const day = [C.cot, C.kark, C.kark, C.turq, C.saff], night = ['#121a46', '#e9b352', '#9c2350', '#1d6f7c', '#ffc966']
+root.style.setProperty('--day-band', weave(...day))
+root.style.setProperty('--night-band', weave(...night))
+// The same cloth starting at the heart of a diamond, so the band under a phase card can have two equal ends
+root.style.setProperty('--day-weft', weave(...day, 22))
+root.style.setProperty('--night-weft', weave(...night, 22))
 // Night sky: khayamiya stars in three sizes, two layers that take turns to shine
 const heaven = (list) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420">${list.map(([x, y, r, o]) => at(x, y, 1, `<path fill="#ffe2a0" fill-opacity="${o}" d="${star(r, 8, r > 4 ? .62 : .8)}"/>`)).join('')}</svg>`)}")`
 root.style.setProperty('--stars', heaven([[40, 60, 2, .7], [150, 335, 5.5, .8], [255, 40, 1.6, .7], [340, 300, 2, .6], [470, 92, 4.5, .8], [560, 385, 1.8, .7], [90, 350, 1.6, .6]]))
