@@ -1,7 +1,7 @@
 /* The phone at the top of the front page: the real lesson plays itself inside it. Drawn at 390px wide like the lesson, then scaled by --k */
 .show{--k:.64;position:relative;display:grid;justify-items:center;align-items:end;width:100%;height:calc(640px*var(--k));margin-top:0;clip-path:inset(-140px -200px 0)}
 /* Egypt in thread stands behind it, large and faint, and fainter still behind the words */
-.hero{position:relative}.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.62}.sky svg{display:block;width:100%;height:100%;--chalk:#c9a27c;--cloth:#fdf5ec}.sky .t{stroke-width:1.6;stroke-opacity:1}.sky .t.n{stroke-width:1.1;stroke-opacity:.6}[data-theme=dark] .sky{opacity:.5}[data-theme=dark] .sky svg{--chalk:#8d9ce6;--cloth:#16205a}
+.hero{position:relative}.hero>:is(.words,.show){position:relative}.sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.62}.sky svg{display:block;width:100%;height:100%;--chalk:#c9a27c;--cloth:#fdf5ec}.sky .t{stroke-width:1.6;stroke-opacity:1}.sky .t.n{stroke-width:1.1;stroke-opacity:.6}[data-theme=dark] .sky{opacity:.5}[data-theme=dark] .sky svg{--chalk:#8d9ce6;--cloth:#16205a}
 @media(min-width:1000px){.sky{-webkit-mask:radial-gradient(400px 210px at var(--wx) var(--wy),rgb(0 0 0/.22) 62%,#000 100%);mask:radial-gradient(400px 210px at var(--wx) var(--wy),rgb(0 0 0/.22) 62%,#000 100%)}}
 .iph{position:relative;padding:calc(8px*var(--k)) calc(8px*var(--k)) 0;border-radius:calc(58px*var(--k)) calc(58px*var(--k)) 0 0;background:#0d1230;box-shadow:0 0 0 calc(2.5px*var(--k)) #6b7499,0 0 0 calc(3.5px*var(--k)) #2b3360,0 30px 60px -22px rgb(27 35 80/.45);cursor:pointer}
 /* at night the screen lights the air around it: a soft light along the edge of the phone */
