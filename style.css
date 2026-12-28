@@ -643,3 +643,5 @@ details{transition:background .3s}
 @media(max-width:374px){.facts li{padding-inline:8px}}@media(max-width:345px){.facts li{padding-inline:4px}}@media(max-width:345px){.words{--in:14px}}
 /* At night a quiet shape on the bar, on a card or on the page needs a lighter blue, or it melts into what is behind it */
 [data-theme=dark]{--seen:#2b3672}[data-theme=dark] .stat.st1.unlit,[data-theme=dark] #flakes i:not(.on),[data-theme=dark] #whole form button,[data-theme=dark] .sewbar,[data-theme=dark] #pthem button{background:var(--seen)}[data-theme=dark] .num4{--quiet:var(--seen)}[data-theme=dark] .stat.unlit #lamp{opacity:.8}
+/* under the voice on the phrase card, only where a recording exists. It takes the place of the empty status line, so nothing else moves */
+.mine{margin-top:8px;text-align:center;font-size:1rem;line-height:22px;opacity:.82}.voice.mute+.mine,#big.flip .mine{display:none}#big:not(.flip) .voice:not(.mute)~#said:empty{display:none}
