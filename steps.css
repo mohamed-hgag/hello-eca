@@ -88,3 +88,5 @@ body:has(#practise:not([hidden])){--page:#fff}[data-theme=dark] body:has(#practi
 /* no word left alone on a line, and an Arabic answer stays in one piece */
 .pick1 b{white-space:nowrap}.pick1 span,.pick1 i,.qsheet :is(p,span,i){text-wrap:balance}.pick1.one,#when,#pthem,#pthem *{text-wrap:balance}.over #pthem{min-width:148px}
 @media(min-width:380px) and (max-width:430px){.pick1{padding-inline:17px;gap:8px}.pick1 b{font-size:1.25rem}}
+/* the end of lesson 1: the platform will be a subscription, said in plain words and with no price */
+#pend .fee{max-width:400px;margin:20px auto 0;font-size:1.0625rem;line-height:1.5;color:var(--soft);text-wrap:balance}#pend .fee b{color:var(--ink);font-weight:700}@media(min-width:1000px){#pend .fee{margin-inline:0}}
