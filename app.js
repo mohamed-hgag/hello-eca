@@ -78,8 +78,8 @@ addEventListener('click', (e) => { if (!bar.contains(e.target) || e.target.close
 const goTo = (id) => { const t = $('#' + id); scrollTo({ top: t.getBoundingClientRect().top + scrollY + Math.max(0, parseFloat(getComputedStyle(t).paddingTop) - 108), behavior: still ? 'auto' : 'smooth' }) }
 $$('[data-to]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(a.dataset.to) }))
 const LEAD = { speak: 'Seven phases, from hello to long conversations. Tap a lock to see a phrase from it.', visit: 'Four modules, in the order of your trip. Coming soon. Tap a lock to see a phrase from it.' }
-// The choice is asked once: after it, the button leads straight to the map. It says Continue only to a learner who opened a first lesson.
-const invite = () => { if (!chosen) return; const on = TRIP.log.length > 0; $$('[data-start]').forEach((b) => { b.hash = 'map'; if (on) b.matches('.ride') ? b.firstElementChild.textContent = 'Continue' : b.textContent = b.matches('.small') ? 'Continue' : 'Continue the journey' }) }
+// A new visitor goes straight into lesson 1. A learner who has opened it before reads Continue, and goes back to the journey.
+const invite = () => { if (!TRIP.log.length) return; $('.nocost')?.setAttribute('hidden', ''); $$('[data-start]').forEach((b) => { b.hash = 'map'; b.matches('.ride') ? (b.firstElementChild.textContent = 'Continue', b.lastElementChild.textContent = '\u00a0the journey') : b.textContent = b.matches('.small') ? 'Continue' : 'Continue the journey' }) }
 addEventListener('hashchange', invite)
 const pick = (t, keep) => { track = t
   if (keep) { chosen = true; try { localStorage.setItem('eca-chosen', t) } catch {} }
@@ -90,6 +90,7 @@ $$('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.datase
 $$('.login').forEach((a) => a.addEventListener('click', () => { TRIP.sample(); TRIP.draw(); find() }))
 $$('[data-track]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.track, true)))
 $$('[data-see]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); pick(a.dataset.see); goTo('path') }))
+$$('[data-start]').forEach((a) => a.addEventListener('click', () => { if (!TRIP.log.length) pick('speak', true) }))
 $('.waygo').addEventListener('click', (e) => { if (e.currentTarget.dataset.shut) { e.preventDefault(); toLock() } else pick(track, true) })
 // The locked path stays grey. Each tap on the lock gives one phrase for the trip.
 const soon = $('#soon'), PACK = [['مافيش خصم؟', 'Mafeesh khasm?', 'No discount?'], ['التكييف مش شغال', 'El-takyeef mesh shaghal', 'The AC isn’t working'], ['فاضل كام محطة؟', 'Fadel kam mahatta?', 'How many stops are left?'], ['شكراً، مش عايز', 'Shukran, mesh aayez', 'No thanks, I don’t want any']]

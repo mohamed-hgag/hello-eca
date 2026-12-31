@@ -645,3 +645,5 @@ details{transition:background .3s}
 [data-theme=dark]{--seen:#2b3672}[data-theme=dark] .stat.st1.unlit,[data-theme=dark] #flakes i:not(.on),[data-theme=dark] #whole form button,[data-theme=dark] .sewbar,[data-theme=dark] #pthem button{background:var(--seen)}[data-theme=dark] .num4{--quiet:var(--seen)}[data-theme=dark] .stat.unlit #lamp{opacity:.8}
 /* under the voice on the phrase card, only where a recording exists. It takes the place of the empty status line, so nothing else moves */
 .mine{margin-top:8px;text-align:center;font-size:1rem;line-height:22px;opacity:.82}.voice.mute+.mine,#big.flip .mine{display:none}#big:not(.flip) .voice:not(.mute)~#said:empty{display:none}
+/* under the first button of the front page */
+.nocost{margin-top:16px;font-size:1.0625rem;line-height:1.4;color:var(--soft)}.nocost+.trust{margin-top:14px}@media(max-width:759px){.nocost{text-align:center}}
