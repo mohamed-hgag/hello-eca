@@ -10,22 +10,22 @@ const LETTERS_PAGE = { zero: 1, name: 'The Arabic letters', sub: 'Open it when y
 const PHASE1 = [
   { name: 'Greetings & replies', sub: 'Say hello, and answer when they greet you.', host: 'sayed', art: 'trip', at: 'blue', groups: [
     ['When you meet', [
-      q1('Peace be upon you', 'السلام عليكم', 'Assalamu alaykum', 'The most common hello in Egypt, at any hour of the day.', ['وعليكم السلام', 'Walaykum assalam', 'And peace upon you']),
-      q1('Good morning', 'صباح الخير', 'Sabaah el-kheir', 'Used until noon.', ['صباح النور', 'Sabaah el-noor', 'Morning of light']),
-      q1('Morning of jasmine', 'صباح الفل', 'Sabaah el-fol', 'Extra warm and cheerful.'),
-      q1('Good evening', 'مساء الخير', 'Masaa el-kheir', 'From late afternoon on.', ['مساء النور', 'Masaa el-noor', 'Evening of light'])]],
+      q1('Hello', 'السلام عليكم', 'Assalamu alaykum', 'Word for word: peace be upon you.', ['وعليكم السلام', 'Walaykum assalam', 'Hello to you too']),
+      q1('Good morning', 'صباح الخير', 'Sabaah el-kheir', 'The reply means “morning of light”.', ['صباح النور', 'Sabaah el-noor', 'Good morning to you too']),
+      q1('A very good morning to you!', 'صباح الفل', 'Sabaah el-fol', 'Word for word: morning of jasmine.'),
+      q1('Good evening', 'مساء الخير', 'Masaa el-kheir', 'The reply means “evening of light”.', ['مساء النور', 'Masaa el-noor', 'Good evening to you too'])]],
     ['How are you?', [
-      q1('How are you?', 'إزيك؟', 'Ezzayyak?', 'Polite, and right with anyone. To a woman: Ezzayyek?', ['الحمد لله', 'Alhamdulillah', 'Praise be to God']),
+      q1('How are you?', 'إزيك؟', 'Ezzayyak?', 'Polite, and right with anyone. To a woman: Ezzayyek?', ['الحمد لله', 'Alhamdulillah', 'I’m well, thank God']),
       q1('How are you doing?', 'عامل إيه؟', 'Amel eh?', 'The way friends ask. To a woman: Amla eh?', ['كله تمام!', 'Kollo tamam!', 'Everything is great!']),
       q1('I’m good, and you?', ['أنا كويس، وإنت؟', 'أنا كويسة، وإنت؟'], ['Ana kwayes, w enta?', 'Ana kwayesa, w enta?'], 'Answer, then ask back. To a woman: w enti?'),
-      q1('Like jasmine! Super!', 'زي الفل!', 'Zay el-fol!', 'For a really good day.')]],
+      q1('I’m doing great!', 'زي الفل!', 'Zay el-fol!', 'Word for word: like jasmine.')]],
     ['When you leave', [
-      q1('Go in peace', 'مع السلامة', 'Ma’a el-salama', 'The everyday goodbye.', ['الله يسلمك', 'Allah yesallemak', 'May God keep you safe']),
+      q1('Goodbye', 'مع السلامة', 'Ma’a el-salama', 'You can both say it.', ['أشوفك على خير', 'Ashoofak ala kheir', 'See you soon, take care']),
       q1('Good night', 'تصبح على خير', 'Tesbah ala kheir', 'Said right before sleep.', ['وإنت من أهله', 'W enta men ahlo', 'And you too'])]]],
     folds: [{ id: 'egypt', title: 'Why greetings are long here', note: 'A little culture, and two lines for special moments', text: 'In Egypt, hello is more than one word. People ask about you, then about your news, and they mean it. It’s care, not small talk.', qs: [
-      q1('Blessed Friday', 'جمعة مباركة', 'Gom’a mobaraka', 'Friday is the day of the big prayer and of family. Say it all day long.'),
-      q1('Thank God you’re back safe', 'الحمد لله على السلامة', 'Hamdella ala el-salama', 'For anyone who comes back from a trip.', ['الله يسلمك', 'Allah yesallemak', 'May God keep you safe'])] }],
-    hear: { ar: 'صباح الفل! نورت!', fr: 'Sabaah el-fol! Nawwart!', en: 'Morning of jasmine! You lit up the place!' } },
+      q1('Have a blessed Friday', 'جمعة مباركة', 'Gom’a mobaraka', 'Friday is the day of the big prayer and of family. Say it all day long.'),
+      q1('Glad you’re back safe!', 'الحمد لله على السلامة', 'Hamdella ala el-salama', 'For anyone who comes back from a trip.', ['الله يسلمك', 'Allah yesallemak', 'Thank you!'])] }],
+    hear: { ar: 'صباح الفل! نورت!', fr: 'Sabaah el-fol! Nawwart!', en: 'A very good morning! You lit up the place!' } },
 
   { name: 'Kind words', sub: 'Thank you, please and sorry, said with warmth.', host: 'hoda', art: 'home', at: 'blue', groups: [
     ['To say thank you', [
@@ -213,7 +213,7 @@ const TEST1 = { host: 'sayed', who: 'Hag Sayed', where: 'at his ful cart', need:
   { say: ['عندك إخوات؟', ['Andak ekhwat?', 'Andek ekhwat?'], 'Do you have brothers or sisters?'], ok: ['أيوه، عندي أخ وأخت', 'Aywa, andi akh w okht', 'Yes, a brother and a sister'], no: [['أيوه، بحب مصر أوي', 'Aywa, baheb Masr awi'], ['منطقتي هادية جداً', 'Mante’ti hadya geddan']], from: 5 },
   { do: 'He shows you a photo of his little grandson. What do Egyptians say here?', say: ['ده حفيدي', 'Da hafidi', 'This is my grandson'], ok: ['ما شاء الله!', 'Masha’allah!', 'What God has willed'], no: [['أستغفر الله', 'Astaghfirullah'], ['معلش!', 'Ma’alesh!']], from: 2 },
   { do: 'He offers you a second plate. You’re full.', ok: ['لأ، شكراً', 'La’, shukran', 'No, thank you'], no: [['أيوه', 'Aywa'], ['آه، طبعاً', 'Ah, tab’an']], from: 6 },
-  { do: 'You get up to go.', say: ['مع السلامة!', 'Ma’a el-salama!', 'Go in peace!'], ok: ['الله يسلمك', 'Allah yesallemak', 'May God keep you safe'], no: [['صباح الفل', 'Sabaah el-fol'], ['اسمك إيه؟', 'Esmak eh?']], from: 0 }] }
+  { do: 'You get up to go.', say: ['مع السلامة!', 'Ma’a el-salama!', 'Goodbye!'], ok: ['مع السلامة', 'Ma’a el-salama', 'Goodbye'], no: [['صباح الفل', 'Sabaah el-fol'], ['اسمك إيه؟', 'Esmak eh?']], from: 0 }] }
 
 const TEST2 = { host: 'nour', who: 'Nour', where: 'at the café', need: 8, turns: [
   { say: ['فينك من زمان؟', ['Fenak men zaman?', 'Fenek men zaman?'], 'Long time no see!'], ok: ['عندي شغل كتير اليومين دول', 'Andi shoghl keteer el-yomein dol', 'I have a lot of work these days'], no: [['الجو برد شوية', 'El-gaw bard shwaya'], ['خمسة', 'Khamsa']], from: 3 },
